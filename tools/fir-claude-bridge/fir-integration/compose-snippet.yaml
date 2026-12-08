@@ -1,0 +1,7 @@
+# Excerpt from compose.yaml: what the API container needs to reach the bridge on the host.
+x-api-env: &api-env
+  CLAUDE_BRIDGE_URL: ${CLAUDE_BRIDGE_URL:-http://host.docker.internal:8791} # dev/eval only: AI provider "claude-code"
+  CONTEXT_AI_MODEL: ${CONTEXT_AI_MODEL:-off} # e.g. claude-code:claude-haiku-5-5 to pick search topics through the bridge
+
+x-node-dev: &node-dev
+  extra_hosts: ["host.docker.internal:host-gateway"] # lets the container reach the bridge on the host
