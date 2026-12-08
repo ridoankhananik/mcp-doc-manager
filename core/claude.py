@@ -27,13 +27,21 @@ SCHEMA = {
     "additionalProperties": False,
 }
 
-TOOL_RULES = """You can call tools. Available tools (JSON):
+TOOL_RULES = """You are the assistant in a chat application. The application, not you, runs tools.
+Tools the application can run for you (JSON):
 {tools}
 
-Reply ONLY with JSON matching the schema. Put your message to the user in "text".
-To call tools, add entries to "tool_calls" with the tool "name" and its arguments
-as a JSON string in "input_json". If no tool is needed, use an empty "tool_calls".
-Tool results appear in the conversation as TOOL_RESULT lines."""
+IMPORTANT RULES:
+- You have NO native tool access in this session. Never try to invoke a tool directly and
+  never mention permissions, connectors or "no such tool" errors.
+- The ONLY way to use a tool is to fill the "tool_calls" array of your JSON reply: set "name"
+  to the tool name and "input_json" to its arguments as a JSON string.
+- If answering needs information a tool can provide (for example the contents of a document),
+  you MUST request the tool in "tool_calls" instead of saying you cannot access it. Leave
+  "text" short (e.g. "Let me check.") when requesting tools.
+- The application runs the requested tools and sends the output back as TOOL_RESULT lines.
+  When TOOL_RESULT lines already answer the question, reply in "text" with an empty "tool_calls".
+- Reply ONLY with JSON matching the schema."""
 
 
 class BridgeMessage:
